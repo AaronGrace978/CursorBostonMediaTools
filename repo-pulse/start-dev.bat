@@ -1,0 +1,13 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+
+if not exist "node_modules\" (
+  echo Installing dependencies...
+  call npm install
+  if errorlevel 1 exit /b 1
+)
+
+echo Starting Repo Pulse at http://localhost:3000
+echo.
+call npm run dev
